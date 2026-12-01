@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
+import 'models/user.dart';
+
 import 'pages/home_page.dart';
 
 void main() {
-  runApp(const MainApp());
+  // from ChangeNotifierProvider to provide access to our statefuk user instances in any wedget
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => User('Jane', 'Doe'),
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {
